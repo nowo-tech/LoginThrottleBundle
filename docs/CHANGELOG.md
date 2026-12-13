@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.17.1] - 2026-12-13](#3171---2026-12-13)
 - [[3.17.0] - 2026-11-23](#3170---2026-11-23)
 - [[3.16.3] - 2026-11-21](#3163---2026-11-21)
 - [[3.16.2] - 2026-11-21](#3162---2026-11-21)
@@ -62,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.17.1] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6: `composer.json` allows PHP below 8.7 (was below 8.6). CI adds a forward-compatibility workflow with a
@@ -110,6 +113,7 @@ Not tagged: its release CI failed on a test-only issue. Its changes ship in 3.16
 
 [3.16.2]: https://github.com/nowo-tech/LoginThrottleBundle/releases/tag/v3.16.2
 
+[3.17.1]: https://github.com/nowo-tech/LoginThrottleBundle/releases/tag/v3.17.1
 [3.17.0]: https://github.com/nowo-tech/LoginThrottleBundle/releases/tag/v3.17.0
 [3.16.3]: https://github.com/nowo-tech/LoginThrottleBundle/releases/tag/v3.16.3
 
