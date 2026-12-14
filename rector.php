@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodeQuality\Rector\Concat\DirnameDirConcatStringToDirectStringPathRector;
 use Rector\Config\RectorConfig;
+use Rector\TypeDeclaration\Rector\ClassMethod\NarrowObjectReturnTypeRector;
 use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
 use Rector\ValueObject\PhpVersion;
 
@@ -25,6 +26,12 @@ return RectorConfig::configure()
         // The two test helpers collationOf() / charsetOf() are pure in the same way.
         LocallyCalledStaticMethodToNonStaticRector::class => [
             __DIR__ . '/src/Repository/LoginAttemptRepository.php',
+            __DIR__ . '/tests/Doctrine/ExactCollationListenerTest.php',
+        ],
+
+        // ExactCollationListenerTest::sqlitePlatform() returns SQLitePlatform on DBAL 4 and SqlitePlatform on DBAL 3 (CI
+        // runs the suite on both); the rule would narrow the return type to the DBAL 3 class, which does not exist on 4.
+        NarrowObjectReturnTypeRector::class => [
             __DIR__ . '/tests/Doctrine/ExactCollationListenerTest.php',
         ],
 
