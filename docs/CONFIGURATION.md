@@ -8,6 +8,7 @@ For service configuration examples for different deployment scenarios (local dev
 
 - [Configuration File](#configuration-file)
 - [Configuration Options](#configuration-options)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [How It Works](#how-it-works)
   - [Login Throttling](#login-throttling)
   - [Rate Limiter](#rate-limiter)
@@ -77,6 +78,24 @@ nowo_login_throttle:
 | `rate_limiter` | `string\|null` | `null` | Custom rate limiter service ID (optional). If not provided, Symfony will use default login throttling rate limiter, or database rate limiter if `storage=database` |
 | `cache_pool` | `string` | `'cache.rate_limiter'` | Cache pool to use for storing the limiter state (only used when `storage=cache`) |
 | `lock_factory` | `string\|null` | `null` | Lock factory service ID for rate limiter (optional, only used when `storage=cache`). Set to null to disable locking |
+
+## Runtime settings (REQ-RUNTIME-004)
+
+Runtime settings: none DB-capable; all env-only because every option is a security control (the throttle thresholds and
+windows), a compile-time or bootstrap switch (whether a firewall is guarded, which storage and services exist) or a
+fail-closed answer that must not need a database read. A value kept in the database could be raised by whoever can write
+that table, so no throttle threshold is read from it. The bundle consumes no `nowo-tech/runtime-setting-contract`
+variable and owns no secret.
+
+| Key | Type | Class | DB-capable | Why |
+|-----|------|-------|------------|-----|
+| `enabled`, `firewall`, `firewalls.<name>.enabled` | bool / string | compile and bootstrap switch | no | Decide which firewalls get `login_throttling` and which services exist |
+| `max_count_attempts`, `timeout`, `max_count_attempts_per_ip`, `max_count_attempts_without_username`, `watch_period` (also per `firewalls.<name>`) | int | security control | no | Brute-force thresholds and windows; weakening them is an attack surface |
+| `username_from_passport` | bool | security control | no | Changes which identifier an attempt is keyed on |
+| `attempt_lock_timeout` | int | security control (fail closed) | no | Lock wait of the attempt store; the login fails closed when it expires |
+| `conflict_response.mode`, `conflict_response.status` | enum / int | security control (fail closed) | no | The answer to a lock conflict must be the same whatever the account and must not need a database read |
+| `storage`, `rate_limiter`, `cache_pool`, `lock_factory` (also per firewall) | enum / service id | compile-time wiring | no | Service wiring, fixed at container build |
+| `doctrine.table_prefix`, `doctrine.register_mapping` | string / enum | bootstrap | no | Database mapping, needed before the database is read |
 
 ## How It Works
 
