@@ -5,7 +5,8 @@
 
 **Package**: `nowo-tech/login-throttle-bundle`  
 **Configuration root**: `nowo_login_throttle`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Spec-driven development**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md)
 
 ---
 

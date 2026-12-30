@@ -8,6 +8,7 @@ yours. The mechanics of the lock are in [HIGH-LOAD](HIGH-LOAD.md).
 - [Write paths](#write-paths)
 - [Codes](#codes)
 - [The answer on the login](#the-answer-on-the-login)
+  - [Deliberate exemption from the request-level code (rule 6), owner-approved 2026-11-18](#deliberate-exemption-from-the-request-level-code-rule-6-owner-approved-2026-11-18)
 - [Host options](#host-options)
 - [Residual risks](#residual-risks)
 - [Tests](#tests)
