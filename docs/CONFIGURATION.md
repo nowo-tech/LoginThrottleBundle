@@ -96,7 +96,7 @@ variable and owns no secret.
 | `timeout` (also per firewall) | int (≥ 1, s) | `600` | no | yes | **security control**: ban period and window in which attempts are counted |
 | `max_count_attempts_per_ip` (also per firewall) | int\|null (≥ 1) | `null` (5 × `max_count_attempts`) | no | yes | **security control**: cap per IP address |
 | `max_count_attempts_without_username` (also per firewall) | int\|null (≥ 1) | `null` (the per-IP cap) | no | yes | **security control**: cap for attempts without a usable username; checked against the per-IP cap when the container is built |
-| `watch_period` (also per firewall) | int (≥ 1, s) | `3600` | no | yes | compile-time wiring: part of the generated limiter service id; also the default age of `nowo:login-throttle:cleanup`, which can be set per run with `--watch-period` |
+| `watch_period` (also per firewall) | int (≥ 1, s) | `3600` | no | yes | compile-time wiring: part of the shared limiter service id in multiple-firewall mode (not in single-firewall mode); also the default age of `nowo:login-throttle:cleanup` (the first firewall's value in multiple-firewall mode, never below the longest database `timeout`), which can be set per run with `--watch-period` |
 | `username_from_passport` | bool | `false` | no | yes | **security control**: which identifier an attempt is keyed on |
 | `attempt_lock_timeout` | int (≥ 1, s) | `3` | no | yes | **security control**: lock wait of the attempt store; the login fails closed when it expires |
 | `conflict_response.mode`, `.status` | enum / enum\|null | `bundle` / `null` (see [Configuration Options](#configuration-options)) | no | yes | **security control**: the answer to a lock conflict is the same whatever the account and must not need a database read |
