@@ -275,6 +275,6 @@ docker-compose exec php php bin/console cache:clear
 ## More Information
 
 For more information about the Login Throttle Bundle, see:
-- [Bundle README](../../README.md)
-- [Configuration Guide](../../docs/CONFIGURATION.md)
-- [Service Examples](../../docs/SERVICES.md)
+- [Bundle README](../README.md)
+- [Configuration Guide](../docs/CONFIGURATION.md)
+- [Service Examples](../docs/SERVICES.md)

@@ -1,6 +1,6 @@
 # High load
 
-Since 3.15.0 (Beacon spec 239) the database limiter (`storage: database`) is built for many concurrent logins on
+Since 3.15.0 (host application spec 239) the database limiter (`storage: database`) is built for many concurrent logins on
 long-running workers: FrankenPHP worker mode with the kernel **not** reset between requests, RoadRunner, PHP-FPM pools.
 This bundle is a brute-force control, so the rule is simple: **under concurrency an attempt is never under-counted**,
 and the lockout starts at exactly the configured attempt.
