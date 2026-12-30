@@ -1198,7 +1198,7 @@ Wave-2 REQ compliance: configurable table prefix, injectable clock, demo moved t
   - Support for custom rate limiters
   - Configuration options compatible with `anyx/login-gate-bundle`
 
-- **Multiple Firewalls Support**: Added support for configuring multiple firewalls with independent throttling settings. Each firewall can have its own `max_count_attempts`, `timeout`, `storage`, and `rate_limiter` configuration. Firewalls with identical database storage configurations automatically share rate limiters. See [CONFIGURATION.md](docs/CONFIGURATION.md#multiple-firewalls) for examples.
+- **Multiple Firewalls Support**: Added support for configuring multiple firewalls with independent throttling settings. Each firewall can have its own `max_count_attempts`, `timeout`, `storage`, and `rate_limiter` configuration. Firewalls with identical database storage configurations automatically share rate limiters. See [CONFIGURATION.md](CONFIGURATION.md#multiple-firewalls) for examples.
 
 - **Database Storage Support**: Added option to store login attempts in database instead of cache
   - New `storage` configuration option with values `'cache'` (default) or `'database'`

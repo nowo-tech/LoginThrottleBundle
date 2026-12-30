@@ -169,7 +169,7 @@ From **3.14.0**:
 composer update nowo-tech/login-throttle-bundle
 ```
 
-Target 3.15.0 (Beacon spec 239, load readiness). No configuration change, no migration, no BC break.
+Target 3.15.0 (host application spec 239, load readiness). No configuration change, no migration, no BC break.
 
 1. **Composer.** The bundle now requires `nowo-tech/transaction-contract` ^1.0 and `nowo-tech/transaction-doctrine`
    ^1.1 (small, no Symfony dependency).
