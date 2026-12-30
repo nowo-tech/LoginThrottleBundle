@@ -87,15 +87,22 @@ fail-closed answer that must not need a database read. A value kept in the datab
 that table, so no throttle threshold is read from it. The bundle consumes no `nowo-tech/runtime-setting-contract`
 variable and owns no secret.
 
-| Key | Type | Class | DB-capable | Why |
-|-----|------|-------|------------|-----|
-| `enabled`, `firewall`, `firewalls.<name>.enabled` | bool / string | compile and bootstrap switch | no | Decide which firewalls get `login_throttling` and which services exist |
-| `max_count_attempts`, `timeout`, `max_count_attempts_per_ip`, `max_count_attempts_without_username`, `watch_period` (also per `firewalls.<name>`) | int | security control | no | Brute-force thresholds and windows; weakening them is an attack surface |
-| `username_from_passport` | bool | security control | no | Changes which identifier an attempt is keyed on |
-| `attempt_lock_timeout` | int | security control (fail closed) | no | Lock wait of the attempt store; the login fails closed when it expires |
-| `conflict_response.mode`, `conflict_response.status` | enum / int | security control (fail closed) | no | The answer to a lock conflict must be the same whatever the account and must not need a database read |
-| `storage`, `rate_limiter`, `cache_pool`, `lock_factory` (also per firewall) | enum / service id | compile-time wiring | no | Service wiring, fixed at container build |
-| `doctrine.table_prefix`, `doctrine.register_mapping` | string / enum | bootstrap | no | Database mapping, needed before the database is read |
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `enabled` (also per firewall) | bool | `true` | no | yes | **security control** and bootstrap switch: whether a firewall is throttled |
+| `firewall` | string | `main` | no | yes | bootstrap switch: which firewall gets `login_throttling` in single-firewall mode |
+| `firewalls` | map | `[]` | no | yes | bootstrap switch: the firewalls of the multiple-firewall mode and their own values of the keys marked "also per firewall" |
+| `max_count_attempts` (also per firewall) | int (≥ 1) | `3` | no | yes | **security control**: brute-force threshold |
+| `timeout` (also per firewall) | int (≥ 1, s) | `600` | no | yes | **security control**: ban period and window in which attempts are counted |
+| `max_count_attempts_per_ip` (also per firewall) | int\|null (≥ 1) | `null` (5 × `max_count_attempts`) | no | yes | **security control**: cap per IP address |
+| `max_count_attempts_without_username` (also per firewall) | int\|null (≥ 1) | `null` (the per-IP cap) | no | yes | **security control**: cap for attempts without a usable username; checked against the per-IP cap when the container is built |
+| `watch_period` (also per firewall) | int (≥ 1, s) | `3600` | no | yes | compile-time wiring: part of the shared limiter service id in multiple-firewall mode (not in single-firewall mode); also the default age of `nowo:login-throttle:cleanup` (the first firewall's value in multiple-firewall mode, never below the longest database `timeout`), which can be set per run with `--watch-period` |
+| `username_from_passport` | bool | `false` | no | yes | **security control**: which identifier an attempt is keyed on |
+| `attempt_lock_timeout` | int (≥ 1, s) | `3` | no | yes | **security control**: lock wait of the attempt store; the login fails closed when it expires |
+| `conflict_response.mode`, `.status` | enum / enum\|null | `bundle` / `null` (see [Configuration Options](#configuration-options)) | no | yes | **security control**: the answer to a lock conflict is the same whatever the account and must not need a database read |
+| `storage` (also per firewall) | enum | `cache` | no | yes | compile-time wiring: selects the attempt store |
+| `rate_limiter`, `cache_pool`, `lock_factory` (also per firewall) | string\|null / string / string\|null | `null` / `cache.rate_limiter` / `null` | no | yes | compile-time wiring: service ids, fixed when the container is built |
+| `doctrine.table_prefix`, `doctrine.register_mapping` | string / bool or `auto` | `''` / `true` | no | yes | bootstrap switch: database mapping, needed before the database is read |
 
 ## How It Works
 
